@@ -48,3 +48,16 @@ security:
 client:
   services:
     auth-identity: ${AUTH-IDENTITY_URL:http://localhost:8081}
+
+rabbitmq:
+  # Host y puerto configurados para usar variables de entorno
+  host: ${RABBIT_HOST:localhost}
+  port: ${RABBIT_PORT:5672}
+  username: ${RABBIT_USER:guest}
+  password: ${RABBIT_PASS:guest}
+
+  # Detalles del Exchange y las Routing Keys
+  exchange: snack.exchange
+  routing:
+    created: snack.created
+    sale: snack.sale

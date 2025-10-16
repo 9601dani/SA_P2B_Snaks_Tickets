@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq-host # El nombre de host dentro de la red Docker
+    ports:
+      - "5672:5672"   # Puerto estandar AMQP para tu aplicación Spring Boot
+      - "15672:15672" # Puerto para la interfaz web de administración (Management UI)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
