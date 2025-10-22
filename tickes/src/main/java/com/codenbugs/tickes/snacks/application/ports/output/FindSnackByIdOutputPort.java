@@ -5,6 +5,6 @@ import com.codenbugs.tickes.snacks.domain.model.SnackDomainEntity;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface FindsnackByIdOutputPort {
+public interface FindSnackByIdOutputPort {
     Optional<SnackDomainEntity> findById(UUID id);
 }

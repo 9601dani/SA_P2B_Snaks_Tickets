@@ -1,22 +1,22 @@
 package com.codenbugs.tickes.snacks.infrastructure.inputadapter.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Builder;
 
 import java.math.BigDecimal;
-import java.time.OffsetDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
-@Setter
-@Getter
-public class snackResponseDto {
+@Builder(toBuilder = true)
+public class SnackResponseDto {
     private UUID id;
     private UUID cinemaId;
-    private String imageurl;
+    private String imageUrl;
     private String name;
     private BigDecimal price;
     private BigDecimal cost;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private String description;
+    private Boolean active;
+    private Instant createdAt;
+    private Instant updatedAt;
 
 }

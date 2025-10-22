@@ -7,13 +7,17 @@ CREATE SCHEMA IF NOT EXISTS "sale";
 CREATE TABLE "snack"."snack" (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   cinema_id UUID NOT NULL,
-  imageUrl VARCHAR(255) NOT NULL,
+  image_url VARCHAR(255) NOT NULL,
   name VARCHAR(255) NOT NULL,
   price DECIMAL(10,2) NOT NULL,
   cost DECIMAL(10,2) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP
 );
+
+ALTER TABLE "snack"."snack" ADD COLUMN description VARCHAR(255) NOT NULL;
+ALTER TABLE "snack"."snack" ADD COLUMN active BOOLEAN NOT NULL DEFAULT true;
+
 
 CREATE TABLE "snack"."snack_sale" (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

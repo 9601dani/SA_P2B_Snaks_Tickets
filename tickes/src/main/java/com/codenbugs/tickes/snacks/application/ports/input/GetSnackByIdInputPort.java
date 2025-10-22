@@ -2,6 +2,8 @@ package com.codenbugs.tickes.snacks.application.ports.input;
 
 import com.codenbugs.tickes.snacks.domain.model.SnackDomainEntity;
 
-public interface CreatesnackInputPort {
-    SnackDomainEntity create(SnackDomainEntity snack);
+import java.util.UUID;
+
+public interface GetSnackByIdInputPort {
+    SnackDomainEntity getById(UUID id);
 }

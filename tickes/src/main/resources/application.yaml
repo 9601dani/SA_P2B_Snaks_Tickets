@@ -5,7 +5,7 @@ server:
     include-binding-errors: always
 
   servlet:
-    context-path: /api/tickets
+    context-path: /api/snacks-tickets
 
 logging:
   level:
@@ -18,7 +18,7 @@ logging:
 
 spring:
   application:
-    name: tickets-service
+    name: snacks-tickets-service
 
   datasource:
     username: ${DB_USER}
