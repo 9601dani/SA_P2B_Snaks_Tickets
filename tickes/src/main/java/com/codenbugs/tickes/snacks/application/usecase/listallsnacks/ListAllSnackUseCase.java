@@ -1,4 +1,4 @@
-package com.codenbugs.tickes.snacks.application.usecase.listhotels;
+package com.codenbugs.tickes.snacks.application.usecase.listallsnacks;
 
 import com.codenbugs.tickes.common.application.annotations.UseCase;
 import com.codenbugs.tickes.snacks.application.ports.input.ListAllSnackInputPort;

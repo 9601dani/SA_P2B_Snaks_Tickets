@@ -7,16 +7,16 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Builder(toBuilder = true)
-public class SnackResponseDto {
-    private UUID id;
-    private UUID cinemaId;
-    private String imageUrl;
-    private String name;
-    private BigDecimal price;
-    private BigDecimal cost;
-    private String description;
-    private Boolean active;
-    private Instant createdAt;
-    private Instant updatedAt;
-
+public record SnackResponseDto(
+        UUID id,
+        UUID cinemaId,
+        String imageUrl,
+        String name,
+        BigDecimal price,
+        BigDecimal cost,
+        String description,
+        Boolean active,
+        Instant createdAt,
+        Instant updatedAt
+) {
 }

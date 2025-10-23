@@ -1,13 +1,13 @@
 package com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.mapper;
 
 import com.codenbugs.tickes.snacks.domain.model.SnackDomainEntity;
-import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.entity.snackDBEntity;
+import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.entity.SnackDBEntity;
 import org.springframework.stereotype.Component;
 
 @Component
 public class SnackPersistenceMapper {
 
-    public SnackDomainEntity toDomain(snackDBEntity e) {
+    public SnackDomainEntity toDomain(SnackDBEntity e) {
         if (e == null) return null;
 
         return new SnackDomainEntity(e.getId(),
@@ -22,10 +22,10 @@ public class SnackPersistenceMapper {
                 e.getUpdatedAt());
     }
 
-    public snackDBEntity toEntity(SnackDomainEntity d) {
+    public SnackDBEntity toEntity(SnackDomainEntity d) {
         if (d == null) return null;
 
-        return snackDBEntity.builder()
+        return SnackDBEntity.builder()
                 .cinemaId(d.getCinemaId())
                 .imageUrl(d.getImageUrl())
                 .name(d.getName())

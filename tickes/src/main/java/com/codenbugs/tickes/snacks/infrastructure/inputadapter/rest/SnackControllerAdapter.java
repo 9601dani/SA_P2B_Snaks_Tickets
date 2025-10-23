@@ -31,6 +31,7 @@ public class SnackControllerAdapter {
     private final UpdateSnackInputPort updateUseCase;
     private final DeleteSnackInputPort deleteUseCase;
     private final SnackMapperRest snackMapperRest;
+    private final ListAllSnackByCinemaIdInputPort listAllByCinemaIdUseCase;
 
 
     @PostMapping
@@ -45,6 +46,16 @@ public class SnackControllerAdapter {
     public ResponseEntity<List<SnackResponseDto>> listAll() {
         List<SnackResponseDto> list = listAllUseCase
                 .listAll()
+                .stream()
+                .map(snackMapperRest::toResponse)
+                .toList();
+        return ResponseEntity.ok(list);
+    }
+
+    @GetMapping("/cinema/{cinemaId}")
+    public ResponseEntity<List<SnackResponseDto>> listAllByCinemaId(@PathVariable UUID cinemaId) {
+        List<SnackResponseDto> list = listAllByCinemaIdUseCase
+                .listAllByCinemaId(cinemaId)
                 .stream()
                 .map(snackMapperRest::toResponse)
                 .toList();

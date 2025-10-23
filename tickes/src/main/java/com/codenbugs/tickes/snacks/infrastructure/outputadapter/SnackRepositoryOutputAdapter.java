@@ -4,9 +4,9 @@ import com.codenbugs.tickes.common.application.exception.EntityNotFount;
 import com.codenbugs.tickes.common.infrastructure.annotation.PersistenceAdapter;
 import com.codenbugs.tickes.snacks.application.ports.output.*;
 import com.codenbugs.tickes.snacks.domain.model.SnackDomainEntity;
-import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.entity.snackDBEntity;
+import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.entity.SnackDBEntity;
 import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.mapper.SnackPersistenceMapper;
-import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.repository.snackDBRepository;
+import com.codenbugs.tickes.snacks.infrastructure.outputadapter.Persistence.repository.SnackDBRepository;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -16,16 +16,16 @@ import java.util.stream.Collectors;
 
 @PersistenceAdapter
 @RequiredArgsConstructor
-public class snackRepositoryOutputAdapter implements SaveSnackOutputPort, DeleteSnackOutputPort,
-        UpdateSnackOutputPort, FindSnackByIdOutputPort, FindingAllSnackOutputPort {
+public class SnackRepositoryOutputAdapter implements SaveSnackOutputPort, DeleteSnackOutputPort,
+        UpdateSnackOutputPort, FindSnackByIdOutputPort, FindingAllSnackOutputPort, FindingAllByCinemaIdSnackOutputPort {
 
-    private final snackDBRepository repository;
+    private final SnackDBRepository repository;
     private final SnackPersistenceMapper mapper;
 
 
     @Override
     public void save(SnackDomainEntity snack) {
-        snackDBEntity entity = mapper.toEntity(snack);
+        SnackDBEntity entity = mapper.toEntity(snack);
         repository.save(entity);
     }
 
@@ -36,11 +36,10 @@ public class snackRepositoryOutputAdapter implements SaveSnackOutputPort, Delete
 
     @Override
     public void update(UUID id, SnackDomainEntity snack) {
-        snackDBEntity update = repository.findById(id)
+        SnackDBEntity update = repository.findById(id)
                         .orElseThrow(()-> new EntityNotFount("Snack no encontrado para actualizar"));
 
         update.setActive(snack.isActive());
-        update.setId(snack.getId());
         update.setName(snack.getName());
         update.setDescription(snack.getDescription());
         update.setPrice(snack.getPrice());
@@ -61,5 +60,13 @@ public class snackRepositoryOutputAdapter implements SaveSnackOutputPort, Delete
                 .stream()
                 .map(mapper::toDomain)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<SnackDomainEntity> findAllByCinemaId(UUID cinemaId) {
+        return repository.findAllByCinemaId(cinemaId)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
     }
 }
