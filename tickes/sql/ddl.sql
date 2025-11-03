@@ -67,7 +67,3 @@ CREATE TABLE "sale"."ticket_sale" (
 ALTER TABLE "snack"."snack_sale_item" ADD FOREIGN KEY ("snack_sale_id") REFERENCES "snack"."snack_sale" ("id");
 
 ALTER TABLE "snack"."snack_sale_item" ADD FOREIGN KEY ("snack_id") REFERENCES "snack"."snack" ("id");
-
-CREATE INDEX "idx_ticket_sales_showtime_id" ON "sale"."ticket_sale" ("showtime_id");
-
-CREATE INDEX "idx_ticket_sales_user_id" ON "sale"."ticket_sale" ("user_id");
