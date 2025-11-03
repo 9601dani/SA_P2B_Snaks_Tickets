@@ -57,7 +57,17 @@ rabbitmq:
   password: ${RABBIT_PASS:guest}
 
   # Detalles del Exchange y las Routing Keys
-  exchange: snack.exchange
+  exchange:
+    snack: snack.exchange
+    snackSale: snackSale.exchange
+    revSnackSale: revSnackSale.exchange
+
   routing:
     created: snack.created
     sale: snack.sale
+    snackSale_created: snackSale.created
+    revSnackSale_created: revSnackSale.created
+
+  queues:
+    snackSale_created_notify: snackSale.created.notify
+    revSnackSale_created_notify: revSnackSale.created.notify

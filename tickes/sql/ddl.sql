@@ -20,26 +20,34 @@ ALTER TABLE "snack"."snack" ADD COLUMN active BOOLEAN NOT NULL DEFAULT true;
 
 
 CREATE TABLE "snack"."snack_sale" (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY,
   cinema_id UUID NOT NULL,
   user_id UUID,
   purchase_date TIMESTAMP NOT NULL,
-  promotion_id UUID,
   total_price DECIMAL(10,2) NOT NULL,
+  status VARCHAR(50) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP
 );
 
 CREATE TABLE "snack"."snack_sale_item" (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  snack_sale_id UUID,
+  id UUID PRIMARY KEY,
+  order_id UUID NOT NULL,
   snack_id UUID NOT NULL,
+  snack_name VARCHAR(255) NOT NULL,
   quantity INTEGER NOT NULL,
   unit_price DECIMAL(10,2) NOT NULL,
+  promotion_id UUID,
   discount_percentage DECIMAL(10,2) NOT NULL,
   unit_price_total DECIMAL(10,2) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP
+  updated_at TIMESTAMP,
+  CONSTRAINT fk_snack_sale_item_order FOREIGN KEY (order_id)
+      REFERENCES "snack"."snack_sale"(id)
+      ON DELETE CASCADE,
+  CONSTRAINT fk_snack_sale_item_snack FOREIGN KEY (snack_id)
+      REFERENCES "snack"."snack"(id)
+      ON DELETE RESTRICT
 );
 
 CREATE TABLE "sale"."ticket_sale" (

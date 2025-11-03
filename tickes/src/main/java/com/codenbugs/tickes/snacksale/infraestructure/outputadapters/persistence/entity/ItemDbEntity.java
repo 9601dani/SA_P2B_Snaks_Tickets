@@ -1,4 +1,4 @@
-package com.codenbugs.tickes.snacksaleitem.infraestructure.persistence.entity;
+package com.codenbugs.tickes.snacksale.infraestructure.outputadapters.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -11,7 +11,6 @@ import java.util.UUID;
 
 import static lombok.AccessLevel.PRIVATE;
 
-
 @Entity(name = "snack_sale_item")
 @Table(name = "snack_sale_item", schema = "snack")
 @Data
@@ -20,17 +19,17 @@ import static lombok.AccessLevel.PRIVATE;
 @NoArgsConstructor
 @RequiredArgsConstructor
 @AllArgsConstructor(access = PRIVATE)
-public class snacksaleItemDBEntity {
+public class ItemDbEntity {
     @Id
-    @GeneratedValue
-    @Column(columnDefinition = "UUID DEFAULT uuid_generate_v4()")
+    @Column(columnDefinition = "CHAR(36)")
     private UUID id;
 
-    @Column(name = "snack_sale_id")
-    private UUID snackSale;
 
     @Column(name = "snack_id", nullable = false)
-    private UUID snack;
+    private UUID snackId;
+
+    @Column(name = "snack_name", nullable = false)
+    private String snackName;
 
     @NonNull
     @Column(nullable = false)
@@ -40,6 +39,9 @@ public class snacksaleItemDBEntity {
     @Column(name = "unit_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
 
+    @Column(name = "promotion_id")
+    private UUID promotionId;
+
     @NonNull
     @Column(name = "discount_percentage", nullable = false, precision = 10, scale = 2)
     private BigDecimal discountPercentage;
@@ -47,6 +49,10 @@ public class snacksaleItemDBEntity {
     @NonNull
     @Column(name = "unit_price_total", nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPriceTotal;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id", nullable = false)
+    private SnackSaleDbEntity order;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
